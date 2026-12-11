@@ -1,12 +1,16 @@
-# Nature's perfume lab
+# Nature's Perfume Lab
 
-**Orange peel and lavender contain familiar aroma compounds. How do plants build them from the same starting molecule?** Follow geranyl diphosphate (GPP) toward limonene and linalool, two products made by the selected citrus and lavender enzymes. The explorer lets you follow carbon atoms, rotate molecular illustrations, and compare the enzymes behind these routes.
+**Orange peel and lavender contain familiar aroma compounds. How do plants build them from the same starting molecule?** Follow geranyl diphosphate (GPP) toward limonene and linalool, two products made by the selected citrus and lavender enzymes.
+
+**[Try the explorer](#try-the-explorer)** · [See the results](#example-results) · [Reproduce the analysis](#reproduce-the-analysis)
+
+![The explorer highlights C1 in orange on the limonene ring. The left panel lets you switch to GPP or linalool while keeping the same label selected.](docs/explorer-preview.png)
 
 ## Why this project
 
-Start with one carbon atom. Follow its label from GPP into a ring-shaped limonene molecule or an open-chain linalool molecule. Then look at the two enzyme sequences: where do they match, and what can a match actually tell us? An experimental citrus structure adds another view of the evidence.
+The same ten carbon labels appear in two very different shapes. How much can the enzyme sequences tell us about that difference? Switch between molecular drawings, compare the sequences side by side, then inspect the evidence for each enzyme.
 
-The aim is to make the connection between chemistry and proteins easier to explore, with the sources and calculations close at hand. No coding is needed to use the prepared explorer; the Python workflow lets you reproduce its results. Start with the [project context](docs/project-context.md) or the [biology guide](docs/biology-and-concepts.md).
+The aim is to make the connection between chemistry and proteins easier to explore, with the sources and calculations close at hand. Start with the [project context](docs/project-context.md) or the [biology guide](docs/biology-and-concepts.md).
 
 This case study was developed with AI assistance. It uses attributed public records and computational checks, with no new laboratory or sensory measurements.
 
@@ -31,6 +35,20 @@ These records come from different species and assay preparations. They do not fo
 The [2026 monoterpene-classification study](docs/references.md#o-raghallaigh-2026) inspired this small exploration. This project compares two documented cases; it does not reproduce or train that study’s classifier. Carbon labels show a curated correspondence between the starting compound and each product, not a simulated reaction or isotope-tracing experiment.
 
 ## Quick start
+
+### Try the explorer
+
+[Download the project ZIP](https://github.com/TheThunda01/natures-perfume-lab/archive/refs/heads/main.zip) and extract it, or use a local clone. From the project directory, run this command with Python 3. It uses only the standard library.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+Open <http://127.0.0.1:8000/> and choose **Molecules**. Select **Limonene**, choose **C1**, then switch to **Linalool**. The highlight moves from a ring to an open chain. The labels follow the project's curated map. No experiment tracked individual carbon atoms here.
+
+The explorer displays only the bundled records. It accepts no uploads and runs no database searches. Press Ctrl+C in the terminal when you finish.
+
+### Reproduce the analysis
 
 Use Python 3.12. From the project directory, create a virtual environment:
 
@@ -69,14 +87,6 @@ python export_molecules.py --verify-dir .reproduction/molecular-inspection
 ```
 
 Open the individual `.sdf` files in Avogadro. These are **2D structure layouts**, not experimental or computed 3D conformations. The [inspection guide](docs/molecular-inspection.md) explains why this matters and how to preserve the original files.
-
-To open the static explorer:
-
-```sh
-python -m http.server 8000 --bind 127.0.0.1 --directory web
-```
-
-Open <http://127.0.0.1:8000/>. The explorer displays this project's prepared evidence; it does not run a database search or accept arbitrary molecules and proteins.
 
 ## Example results
 

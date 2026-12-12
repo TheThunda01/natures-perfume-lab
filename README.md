@@ -1,6 +1,6 @@
 # Nature's Perfume Lab
 
-**Orange peel and lavender contain familiar aroma compounds. How do plants build them from the same starting molecule?** Follow geranyl diphosphate (GPP) toward limonene and linalool, two products made by the selected citrus and lavender enzymes.
+**How do the same ten carbon labels appear in a ring and an open chain?** Compare [geranyl diphosphate (GPP), limonene and linalool](docs/biology-and-concepts.md), then inspect the sources for the citrus and lavender examples.
 
 **[Try the explorer](#try-the-explorer)** · [See the results](#example-results) · [Reproduce the analysis](#reproduce-the-analysis)
 
@@ -8,13 +8,9 @@
 
 ## Why this project
 
-The same ten carbon labels appear in two very different shapes. How much can the enzyme sequences tell us about that difference? Switch between molecular drawings, compare the sequences side by side, then inspect the evidence for each enzyme.
+The 2D drawings and 3D models show how the structures differ. Select **C1** and change molecules to see where the [curated map](docs/methods.md) places the same label. The correspondence is an annotation. No experiment in this project traced individual atoms, tested the enzymes or measured smell.
 
-The aim is to make the connection between chemistry and proteins easier to explore, with the sources and calculations close at hand. Start with the [project context](docs/project-context.md) or the [biology guide](docs/biology-and-concepts.md).
-
-This case study was developed with AI assistance. It uses attributed public records and computational checks, with no new laboratory or sensory measurements.
-
-This is a visual starting point for [From biological measurements to better experiments](https://github.com/TheThunda01/TheThunda01/blob/main/PROJECT_GUIDE.md). A familiar question about plant aroma leads into chemical identity, protein evidence, and the limits of a comparison, before the portfolio turns to fitting models and choosing measurements.
+The [background](docs/project-context.md) and [source review](docs/references.md) separate published measurements from calculations on the saved records.
 
 ## What it does
 
@@ -44,7 +40,7 @@ The [2026 monoterpene-classification study](docs/references.md#o-raghallaigh-202
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Open <http://127.0.0.1:8000/> and choose **Molecules**. Select **Limonene**, choose **C1**, then switch to **Linalool**. The highlight moves from a ring to an open chain. The labels follow the project's curated map. No experiment tracked individual carbon atoms here.
+Open <http://127.0.0.1:8000/> and choose **Molecules**. Select **Limonene**, choose **C1**, then switch to **Linalool**. The highlight moves from a ring to an open chain. With focus on a carbon button, use the left and right arrows to move between labels. Home and End jump to the first and last.
 
 The explorer displays only the bundled records. It accepts no uploads and runs no database searches. Press Ctrl+C in the terminal when you finish.
 

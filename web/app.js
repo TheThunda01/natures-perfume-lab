@@ -123,6 +123,7 @@
         b.setAttribute("aria-pressed", String(b.dataset.id === id)),
       );
     $("molecule-name").textContent = m.name || id;
+    $("structure-2d").setAttribute("aria-label", "2D structure of " + (m.name || id));
     $("molecule-role").textContent =
       m.role || knownRoles[id]?.[0] || "MOLECULAR STRUCTURE";
     const svg = sanitizeSVG(m.svg || m.svg_2d || m.structure_svg);
@@ -158,7 +159,7 @@
     const numbering = data.chemistry?.numbering;
     $("atom-label-note").textContent =
       mapped && numbering
-        ? "Choose a carbon, then switch molecules to follow its declared lineage label."
+        ? "These labels follow a curated map. Use the arrow keys on a carbon button to change the selection."
         : mapped && data.chemistry?.atom_mapping_note
           ? data.chemistry.atom_mapping_note
           : "Atom labels refer to the selected structure; they do not establish a reaction mechanism.";
@@ -364,6 +365,22 @@
   $("view-2d").addEventListener("click", () => setMode("2d"));
   $("view-3d").addEventListener("click", () => setMode("3d"));
   $("clear-atom").addEventListener("click", () => selectAtom(null));
+  $("atom-buttons").addEventListener("keydown", (event) => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const buttons = Array.from(event.currentTarget.querySelectorAll("button"));
+    const current = buttons.indexOf(event.target);
+    if (current < 0) return;
+    const next = {
+      ArrowRight: (current + 1) % buttons.length,
+      ArrowLeft: (current + buttons.length - 1) % buttons.length,
+      Home: 0,
+      End: buttons.length - 1,
+    }[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    buttons[next].focus();
+    buttons[next].click();
+  });
   for (const [id, key] of [
     ["rotation-x", "rx"],
     ["rotation-y", "ry"],

@@ -27,4 +27,4 @@ A source update is a new input revision. Preserve the earlier provenance, inspec
 
 A new enzyme or chemical case needs a defined selection rule and its own source review. Do not infer a product profile, catalytic effect, or sensory outcome from a convenient sequence match or structural picture. Tests establish specified software behavior; experimental claims need appropriate evidence.
 
-Describe any AI assistance and verify its suggestions against code, source records, and executed checks. Do not add credentials, confidential records, or restricted source material to the repository. See [SECURITY.md](SECURITY.md) for reporting a suspected vulnerability.
+Document the source record, code change and checks that support each correction. Do not add credentials, confidential records, or restricted source material to the repository. See [SECURITY.md](SECURITY.md) for reporting a suspected vulnerability.

@@ -1,16 +1,16 @@
-# Nature's perfume lab
+# Nature's Perfume Lab
 
-**How do citrus and lavender enzymes make different products from the same starting molecule?** Geranyl diphosphate (GPP) supplies ten carbons to both routes. Use the explorer to follow one carbon into the ring of limonene and the open chain of linalool, then compare the evidence for each enzyme.
+**How do the same ten carbon labels appear in a ring and an open chain?** Compare [geranyl diphosphate (GPP), limonene and linalool](docs/biology-and-concepts.md), then inspect the sources for the citrus and lavender examples.
+
+**[Try the explorer](#try-the-explorer)** · [See the results](#example-results) · [Reproduce the analysis](#reproduce-the-analysis)
+
+![The explorer highlights C1 in orange on the limonene ring. The left panel lets you switch to GPP or linalool while keeping the same label selected.](docs/explorer-preview.png)
 
 ## Why this project
 
-The published enzyme assays tell us which products were observed. A comparison of the two protein sequences gives a different kind of evidence. The experimental citrus structure shows which parts of one enzyme were resolved.
+The 2D drawings and 3D models show how the structures differ. Select **C1** and change molecules to see where the [curated map](docs/methods.md) places the same label. The correspondence is an annotation. No experiment in this project traced individual atoms, tested the enzymes or measured smell.
 
-The aim is to make the connection between chemistry and proteins easier to explore, with the sources and calculations close at hand. No coding is needed to use the prepared explorer; the Python workflow lets you reproduce its results. Start with the [project context](docs/project-context.md) or the [biology guide](docs/biology-and-concepts.md).
-
-This case study was developed with AI assistance. It uses attributed public records and computational checks, with no new laboratory or sensory measurements.
-
-This is a visual starting point for [From biological measurements to better experiments](https://github.com/TheThunda01/TheThunda01/blob/main/PROJECT_GUIDE.md). A familiar question about plant aroma leads into chemical identity, protein evidence, and the limits of a comparison, before the portfolio turns to fitting models and choosing measurements.
+The [background](docs/project-context.md) and [source review](docs/references.md) separate published measurements from calculations on the saved records.
 
 ## What it does
 
@@ -31,6 +31,22 @@ These records come from different species and assay preparations. They do not fo
 The [2026 monoterpene-classification study](docs/references.md#o-raghallaigh-2026) inspired this small exploration. This project compares two documented cases; it does not reproduce or train that study’s classifier. Carbon labels show a curated correspondence between the starting compound and each product, not a simulated reaction or isotope-tracing experiment.
 
 ## Quick start
+
+### Try the explorer
+
+[Download the project ZIP](https://github.com/TheThunda01/natures-perfume-lab/archive/refs/heads/main.zip) and extract it, or use a local clone. From the project directory, run this command with Python 3. It uses only the standard library.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+Open <http://127.0.0.1:8000/> and choose **Molecules**. Select **Limonene**, choose **C1**, then switch to **Linalool**. The highlight moves from a ring to an open chain. With focus on a carbon button, use the left and right arrows to move between labels. Home and End jump to the first and last.
+
+Choose **3D model** to see the elements present in the selected model. The legend updates when you switch molecules.
+
+The explorer displays only the bundled records. It accepts no uploads and runs no database searches. Press Ctrl+C in the terminal when you finish.
+
+### Reproduce the analysis
 
 Use Python 3.12. From the project directory, create a virtual environment:
 
@@ -69,14 +85,6 @@ python export_molecules.py --verify-dir .reproduction/molecular-inspection
 ```
 
 Open the individual `.sdf` files in Avogadro. These are **2D structure layouts**, not experimental or computed 3D conformations. The [inspection guide](docs/molecular-inspection.md) explains why this matters and how to preserve the original files.
-
-To open the static explorer:
-
-```sh
-python -m http.server 8000 --bind 127.0.0.1 --directory web
-```
-
-Open <http://127.0.0.1:8000/>, select carbon 3, and switch from GPP to limonene. The highlight follows the same label into the ring. Switch to linalool to find it on the open chain. The 3D view shows one computed geometry for each molecule.
 
 ## Example results
 

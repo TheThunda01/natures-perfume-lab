@@ -27,7 +27,7 @@ The intended readers are students and researchers learning to connect molecular 
 - **Evidence boundaries:** distinguish source annotations, computed properties, structural observations, and untested interpretations.
 - **Reproducibility:** keep source versions, calculation settings, and output checks together.
 
-This project was developed with AI assistance. Its computational results come from the documented code and pinned inputs; its biological context comes from attributed sources. See the [methods](methods.md), [literature review](literature-review.md), and [assumptions](assumptions.md) before interpreting an output.
+The calculations use the pinned records. The [references](references.md) identify the published evidence for each biological claim. See the [methods](methods.md), [literature review](literature-review.md), and [assumptions](assumptions.md) before interpreting an output.
 
 ## Where this fits
 

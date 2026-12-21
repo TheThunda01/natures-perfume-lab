@@ -146,7 +146,7 @@ class ChemistryTests(unittest.TestCase):
 
     def test_pipeline_svg_bytes_match_embedded_drawings(self):
         with tempfile.TemporaryDirectory() as temp:
-            output = run(ROOT, Path(temp) / "results")
+            output = run(ROOT, Path(temp).resolve() / "results")
             analysis = json.loads((output / "analysis.json").read_text(encoding="utf-8"))
             for identifier, molecule in analysis["chemistry"]["molecules"].items():
                 with self.subTest(compound=identifier):

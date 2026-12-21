@@ -3,7 +3,7 @@
   --card: #fffefa;
   --ink: #183b2b;
   --body: #44564a;
-  --muted: #68766b;
+  --muted: #4d6051;
   --line: #dce2d7;
   --green: #d9eabd;
   --green-dark: #2e593c;
@@ -1230,4 +1230,41 @@ summary,
   .viewer-top .view-toggle {
     margin-top: 4px;
   }
+}
+
+/* Preserve usable labels and targets when the viewer is narrower than the drawing. */
+.atom-button, .view-toggle button {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: .85rem;
+}
+.atom-button { width: 44px; }
+.carbon-controls .fine-print, .atom-status, .fine-print { font-size: .86rem; }
+.quiet-button, .small-button { min-height: 40px; font-size: .85rem; }
+@media (max-width: 760px) {
+  .site-header nav { font-size: .82rem; }
+  .site-header nav a { padding: 8px 0; }
+  .viewer-top { flex-wrap: wrap; gap: 12px; }
+  .viewer-top .view-toggle { margin-top: 0; }
+  .molecule-list { display: grid; grid-template-columns: 1fr; gap: 7px; }
+  .molecule-choice {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 12px;
+    min-height: 52px;
+    text-align: left;
+  }
+  .molecule-choice .choice-index { font-size: .7rem; grid-area: 1 / 1; }
+  .molecule-choice .choice-name { font-size: 1.05rem; grid-area: 2 / 1; }
+  .molecule-choice .choice-subtitle { display: none; }
+  .molecule-choice .choice-arrow { position: relative; inset: auto; grid-area: 1 / 2 / 3; }
+  .atom-buttons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .atom-button { width: 100%; min-width: 0; }
+  .section-heading > p, .hero-copy { font-size: .95rem; }
+  .carbon-title { flex-wrap: wrap; }
+}
+@media (max-width: 360px) {
+  .site-header nav { gap: 6px; font-size: .76rem; }
 }

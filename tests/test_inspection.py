@@ -15,7 +15,7 @@ class MolecularInspectionTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.output = Path(self.temp.name) / "molecules"
+        self.output = Path(self.temp.name).resolve() / "molecules"
         export_bundle(ROOT, self.output)
 
     def test_export_roundtrip_and_carbon_maps(self):

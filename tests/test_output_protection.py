@@ -10,7 +10,7 @@ from perfume_lab.pipeline import ARTIFACTS, check_destination, check_web_destina
 class OutputProtectionTests(unittest.TestCase):
     def test_mistyped_web_destination_does_not_erase_application_or_create_results(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             app = root / "app.js"
             original = "document.title = 'my application';\n"
             app.write_text(original)
@@ -21,7 +21,7 @@ class OutputProtectionTests(unittest.TestCase):
 
     def test_payload_path_cannot_target_sources_results_or_symlink(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             for destination in (root / "data" / "data.js", root / "results" / "data.js"):
                 with self.assertRaisesRegex(ValueError, "outside"):
                     check_web_destination(root, root / "results", destination)
@@ -37,7 +37,7 @@ class OutputProtectionTests(unittest.TestCase):
 
     def test_results_overwrite_rejects_unrecognized_files(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             for name in ARTIFACTS:
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)

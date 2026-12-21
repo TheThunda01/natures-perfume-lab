@@ -42,6 +42,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web
 
 Open <http://127.0.0.1:8000/> and choose **Molecules**. Select **Limonene**, choose **C1**, then switch to **Linalool**. The highlight moves from a ring to an open chain. With focus on a carbon button, use the left and right arrows to move between labels. Home and End jump to the first and last.
 
+Choose **3D model** to see the elements present in the selected model. The legend updates when you switch molecules.
+
 The explorer displays only the bundled records. It accepts no uploads and runs no database searches. Press Ctrl+C in the terminal when you finish.
 
 ### Reproduce the analysis
@@ -86,7 +88,7 @@ Open the individual `.sdf` files in Avogadro. These are **2D structure layouts**
 
 ## Example results
 
-The carbon checks distinguish two outcomes without losing the shared ten-carbon framework: limonene forms a ring, while linalool remains an open-chain alcohol. Both declared neutral-species equations balance elements and formal charge.
+All three structures contain **ten carbons**. Limonene has **one ring**, while GPP and linalool have **zero**. Compare the carbon and ring counts in the three-row table, then follow the two product branches in Figure 1. [Chemical summary](results/chemical_summary.csv)
 
 ![GPP branches toward the selected citrus limonene and lavender linalool products](results/figures/reaction_paths.svg)
 

@@ -24,9 +24,6 @@
         <a href="#explorer">Molecules</a><a href="#routes">Reactions</a
         ><a href="#proteins">Proteins</a><a href="#evidence">Evidence</a>
       </nav>
-      <span class="header-note"
-        ><span aria-hidden="true">●</span> Public reference data</span
-      >
     </header>
     <main id="top">
       <section class="hero wrap" aria-labelledby="page-title">
@@ -137,11 +134,14 @@
                 Reset view
               </button>
             </div>
-            <p id="model-note" class="model-note" hidden>
-              A generated conformer shows one possible geometry, not an
-              experimental structure or a bound pose. Carbon is green, oxygen red,
-              and phosphorus gold. Hydrogen atoms are not shown.
-            </p>
+            <div id="model-note" class="model-note" hidden>
+              <p>Each sphere represents an atom in one computed geometry. The view omits hydrogen atoms.</p>
+              <ul class="element-key" aria-label="Elements in the model">
+                <li data-element="C"><span class="carbon-symbol">C</span>Carbon</li>
+                <li data-element="O"><span class="oxygen-symbol">O</span>Oxygen</li>
+                <li data-element="P"><span class="phosphorus-symbol">P</span>Phosphorus</li>
+              </ul>
+            </div>
             <div class="viewer-bottom">
               <div id="molecule-facts" class="molecule-facts"></div>
               <p id="atom-status" class="atom-status" aria-live="polite">
@@ -261,7 +261,6 @@
         aria-labelledby="evidence-title"
       >
         <div>
-          <p class="eyebrow">04 / KEEP THE EVIDENCE IN VIEW</p>
           <h2 id="evidence-title">
             What do the sources show?
           </h2>

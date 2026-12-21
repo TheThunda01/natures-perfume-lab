@@ -51,14 +51,16 @@ def check(url: str, screenshots: Path | None, executable: str | None) -> dict:
             assert page.locator(".enzyme-card").count() == 2
             assert page.locator(".alignment-block").count() > 1
             assert page.locator(".evidence-item a").count() >= 4
-            page.get_by_role("button", name="Select carbon atom 3", exact=True).focus()
+            page.get_by_role("button", name="C3, select carbon atom 3", exact=True).focus()
             page.keyboard.press("Enter")
             assert "Carbon 3 selected" in page.locator("#atom-status").inner_text()
             for molecule in ["limonene", "linalool", "gpp"]:
                 page.locator(f'.molecule-choice[data-id="{molecule}"]').click()
                 assert page.locator(".atom-button").count() == 10
+                for button in page.locator(".atom-button").all():
+                    assert button.get_attribute("aria-label").startswith(button.inner_text() + ",")
                 assert "Carbon 3 selected" in page.locator("#atom-status").inner_text()
-                assert page.get_by_role("button", name="Select carbon atom 3", exact=True).get_attribute("aria-pressed") == "true"
+                assert page.get_by_role("button", name="C3, select carbon atom 3", exact=True).get_attribute("aria-pressed") == "true"
                 assert page.locator("#structure-2d .atom-halo").count() == 1, "Selected carbon needs an exact 2D highlight"
                 assert not page.locator("#view-3d").is_disabled()
 

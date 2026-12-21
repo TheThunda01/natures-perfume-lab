@@ -151,7 +151,7 @@
     $("atom-buttons").innerHTML = carbons
       .map(
         (a) =>
-          `<button type="button" class="atom-button" aria-pressed="false" data-atom="${a.index}" aria-label="Select carbon atom ${esc(atomLabel(a))}">C${esc(atomLabel(a))}</button>`,
+          `<button type="button" class="atom-button" aria-pressed="false" data-atom="${a.index}" aria-label="C${esc(atomLabel(a))}, select carbon atom ${esc(atomLabel(a))}">C${esc(atomLabel(a))}</button>`,
       )
       .join("");
     $("atom-buttons")
